@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "app": "demo1",
+    "salt_utf8": "demo-salt-v1",
+    "code_prefix": "DEMO1"
+  },
+  "keys": [
+    {
+      "name": "a",
+      "secret_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "token": "IAJkVmRsFHTIgpSRISLaipubbAmS2nZKNkQ-TqE9xWA",
+      "hash": "e70e1bef21729e5c66fc3915f47cdf36beaa9dff52890d65e3ee3af23d1e34e1",
+      "code": "DEMO1-AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "name": "b",
+      "secret_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "token": "xkvOTH4GUlgCvsyxjmZur8NZdmgBo_7Uz2dcggXo-sQ",
+      "hash": "2b7e091c4704a56aae9930bc80a2e4424dff26d42d485b0eb3f9dc4b8ce8f6ab",
+      "code": "DEMO1-ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8"
+    }
+  ],
+  "seals": [
+    {
+      "key": "a",
+      "about": "demo1:req",
+      "plain": "{\"op\": \"ping\", \"ts\": 1700000000.0, \"nonce\": \"00112233445566778899aabb\"}",
+      "nonce_hex": "6465666768696a6b6c6d6e6f",
+      "sealed": "ZGVmZ2hpamtsbW5vPMCo8zKgg8eIfLxaoJJ5zSE/E+nUn3QDsKuprIQWomUUdvTvSio2+1ytBl9ydnm+qAcqP4r+0+DGFWKvOByOxQcIopCrOD5ayAcn2oIiOSNq6zzxsX3i"
+    },
+    {
+      "key": "a",
+      "about": "demo1:res:00112233445566778899aabb",
+      "plain": "{\"ok\": true, \"said\": \"받았어요\"}",
+      "nonce_hex": "6465666768696a6b6c6d6e6f",
+      "sealed": "ZGVmZ2hpamtsbW5vPMCo6DKgg5GKYLcRopwqjjwoE+nUjKiDG3cMBFiwJqe+zvawXQipkrdjFc7jg0AKP/sw7g=="
+    },
+    {
+      "key": "b",
+      "about": "demo1:ask:0123456789abcdef01234567",
+      "plain": "{\"req\": \"0123456789abcdef01234567\", \"n\": 3}",
+      "nonce_hex": "6465666768696a6b6c6d6e6f",
+      "sealed": "ZGVmZ2hpamtsbW5v2KoeNCIvDw6R5TLXv5Vqajkep8AibXGM7hS9vqT3rghkIGL1bmwFbUTD4+lnwkCjMdPkmfPEGkaiIAQ="
+    }
+  ],
+  "rejects": [
+    {
+      "why": "altered note",
+      "key": "a",
+      "about": "demo1:req",
+      "sealed": "ZGVmZ2hpamtsbW5vPMCo8zKgg8eJfLxaoJJ5zSE/E+nUn3QDsKuprIQWomUUdvTvSio2+1ytBl9ydnm+qAcqP4r+0+DGFWKvOByOxQcIopCrOD5ayAcn2oIiOSNq6zzxsX3i"
+    },
+    {
+      "why": "other purpose",
+      "key": "a",
+      "about": "demo1:res:00112233445566778899aabb",
+      "sealed": "ZGVmZ2hpamtsbW5vPMCo8zKgg8eIfLxaoJJ5zSE/E+nUn3QDsKuprIQWomUUdvTvSio2+1ytBl9ydnm+qAcqP4r+0+DGFWKvOByOxQcIopCrOD5ayAcn2oIiOSNq6zzxsX3i"
+    },
+    {
+      "why": "other key",
+      "key": "b",
+      "about": "demo1:req",
+      "sealed": "ZGVmZ2hpamtsbW5vPMCo8zKgg8eIfLxaoJJ5zSE/E+nUn3QDsKuprIQWomUUdvTvSio2+1ytBl9ydnm+qAcqP4r+0+DGFWKvOByOxQcIopCrOD5ayAcn2oIiOSNq6zzxsX3i"
+    }
+  ]
+}
