@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.build/
+.swiftpm/
+.pytest_cache/
