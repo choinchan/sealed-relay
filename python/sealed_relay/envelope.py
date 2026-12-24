@@ -48,6 +48,9 @@ class Receiver:
     def __init__(self, profile, directory, max_age=30, clock=time.time):
         self.profile, self.directory, self.max_age, self.clock = profile, directory, max_age, clock
         self.used = {}
+        # Nonces are kept in memory only. Notes written before this receiver started are refused,
+        # so restarting it cannot make an already used note acceptable again.
+        self.started = clock()
 
     def open(self, who, sealed):
         keys = self.directory.get(who)
@@ -63,7 +66,7 @@ class Receiver:
             raise Refused("malformed")
         now = self.clock()
         self.used = {n: t for n, t in self.used.items() if t > now}
-        if abs(now - ts) > self.max_age:
+        if abs(now - ts) > self.max_age or ts < self.started:
             raise Refused("stale")
         if nonce in self.used:
             raise Refused("replay")

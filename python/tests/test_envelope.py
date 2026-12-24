@@ -72,6 +72,15 @@ class EnvelopeTest(unittest.TestCase):
         self.rx.open(self.keys.hash, self.tx.request({"op": "x"})[1])
         self.assertEqual(len(self.rx.used), 1)
 
+    def test_restart_does_not_accept_a_used_note_again(self):
+        _, sealed = self.tx.request({"op": "ping"})
+        self.rx.open(self.keys.hash, sealed)
+        self.clock.now += 1
+        self.rx = Receiver(PROFILE, {self.keys.hash: self.keys}, max_age=30, clock=self.clock)
+        self.assertEqual(self.refused(self.keys.hash, sealed), "stale")
+        _, fresh = self.tx.request({"op": "ping"})
+        self.assertEqual(self.rx.open(self.keys.hash, fresh).body["op"], "ping")
+
     def test_unknown_sender_is_refused(self):
         stranger = Keys(bytes(range(50, 82)), PROFILE)
         _, sealed = Sender(stranger, clock=self.clock).request({"op": "ping"})
