@@ -53,6 +53,10 @@ class EnvelopeTest(unittest.TestCase):
         self.clock.now -= 62
         self.assertEqual(self.refused(self.keys.hash, sealed), "stale")
 
+    def test_very_deep_json_is_broken_not_a_crash(self):
+        sealed = seal_fixed(self.keys, b"[" * 100_000, PROFILE.request_about, bytes(12))
+        self.assertEqual(self.refused(self.keys.hash, sealed), "broken")
+
     def test_edge_of_window_is_accepted(self):
         _, sealed = self.tx.request({"op": "ping"})
         self.clock.now += 30

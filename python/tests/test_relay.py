@@ -127,6 +127,10 @@ class CallTest(RelayCase):
         status, body = post(self.port, "/v1/call", {"body": "A" * 20000}, PHONE)
         self.assertEqual((status, body), (413, {"error": "size"}))
 
+    def test_very_deep_json_gets_an_answer(self):
+        s, d = post(self.port, "/v1/call", None, STRANGER, raw="[" * 15_000)
+        self.assertEqual((s, d["error"]), (400, "json"))
+
     def test_bad_body_characters(self):
         self.start_home()
         self.assertEqual(post(self.port, "/v1/call", {"body": "not base64!"}, PHONE)[0], 400)
