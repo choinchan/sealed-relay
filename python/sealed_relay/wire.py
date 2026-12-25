@@ -91,7 +91,7 @@ class Keys:
         try:
             raw = base64.b64decode(sealed, validate=True)
             data = json.loads(self._aes.decrypt(raw[:12], raw[12:], about.encode("utf-8")))
-        except (InvalidTag, ValueError) as e:
+        except (InvalidTag, ValueError, RecursionError) as e:   # RecursionError: absurdly nested JSON
             raise Broken(type(e).__name__) from None
         if not isinstance(data, dict):
             raise Broken("not an object")

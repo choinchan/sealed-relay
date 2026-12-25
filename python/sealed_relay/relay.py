@@ -229,7 +229,7 @@ class Handler(BaseHTTPRequestHandler):
         self.unread = 0
         try:
             data = json.loads(self.rfile.read(int(size)))
-        except ValueError:
+        except (ValueError, RecursionError):        # RecursionError: absurdly nested JSON
             raise Problem(400, "json") from None
         if not isinstance(data, dict):
             raise Problem(400, "json")
