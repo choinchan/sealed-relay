@@ -8,6 +8,7 @@ Receiver (home side):   req = Receiver(profile, directory).open(who_hash, sealed
 Every refusal is a Refused with a short `reason`:
   unknown_sender, broken, malformed, stale, replay
 """
+import math
 import time
 import uuid
 
@@ -42,6 +43,16 @@ class Request:
         return self.keys.seal(answer, self.keys.profile.reply_about(self.nonce))
 
 
+def _is_time(value):
+    """A plain finite number. NaN would pass every "too old?" comparison; a huge int cannot be compared to a float."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 class Receiver:
     """directory: {sender hash (Keys.hash): Keys}. max_age: allowed clock gap in seconds."""
 
@@ -61,8 +72,7 @@ class Receiver:
         except Broken:
             raise Refused("broken") from None
         nonce, ts = body.get("nonce"), body.get("ts")
-        if (not isinstance(nonce, str) or not 8 <= len(nonce) <= 64
-                or isinstance(ts, bool) or not isinstance(ts, (int, float))):
+        if not isinstance(nonce, str) or not 8 <= len(nonce) <= 64 or not _is_time(ts):
             raise Refused("malformed")
         now = self.clock()
         self.used = {n: t for n, t in self.used.items() if t > now}

@@ -53,6 +53,11 @@ class EnvelopeTest(unittest.TestCase):
         self.clock.now -= 62
         self.assertEqual(self.refused(self.keys.hash, sealed), "stale")
 
+    def test_odd_times_are_malformed(self):
+        for ts in (float("nan"), float("inf"), float("-inf"), 10 ** 400):
+            sealed = self.keys.seal({"ts": ts, "nonce": "odd-time-0001"}, PROFILE.request_about)
+            self.assertEqual(self.refused(self.keys.hash, sealed), "malformed")
+
     def test_very_deep_json_is_broken_not_a_crash(self):
         sealed = seal_fixed(self.keys, b"[" * 100_000, PROFILE.request_about, bytes(12))
         self.assertEqual(self.refused(self.keys.hash, sealed), "broken")
