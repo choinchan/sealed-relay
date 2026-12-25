@@ -11,7 +11,7 @@ A note the home never picks up is dropped, so it can never fire late.
   home   -> POST /v1/drop    {"id"}
   client -> POST /v1/pending {"have": n, "wait": s}           long-poll for held asks
 
-Auth: "Authorization: Bearer <43-char token>". The relay only knows SHA-256(token). The home
+Auth: "Authorization: Bearer <43-char token>". The relay keeps only SHA-256(token). The home
 is the single hash given in the config; the home tells the relay which client hashes are allowed.
 
   python -m sealed_relay.relay --port 19321 --config relay.json     {"home_sha256": "<64 hex>"}
