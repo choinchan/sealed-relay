@@ -1,7 +1,7 @@
 """Key splitting, sealing and opening of notes (Python side).
 
 One 32-byte secret yields two things (HKDF-SHA256, salt from the Profile):
-  token : a name tag shown to the relay (43 chars). The relay only ever learns its SHA-256.
+  token : a name tag shown to the relay (43 chars). The relay sees it on every request but keeps only its SHA-256.
   seal  : the AES-256-GCM key that locks the content. It never goes to the relay.
 
 A note is base64(nonce 12 bytes + ciphertext + tag 16 bytes).
